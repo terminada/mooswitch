@@ -113,27 +113,7 @@ runs:
         submodules: recursive
         path: .hos_cow_src
 
-    - name: Install Linux ARM build dependencies
-      if: steps.download.outputs.found != 'true'
-      shell: bash
-      run: |
-        set -euo pipefail
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
-          gcc-arm-none-eabi \
-          binutils-arm-none-eabi \
-          libnewlib-arm-none-eabi \
-          clang \
-          lld
-
-    - name: Cache HOS_COW Switch toolchain
-      if: steps.download.outputs.found != 'true'
-      uses: actions/cache@v4
-      with:
-        path: .hos_cow_src/.toolchain
-        key: ${{ runner.os }}-cowmmc-toolchain-${{ hashFiles('.hos_cow_src/tools/setup_switch_toolchain.sh') }}
-
-    - name: Build and export cowmmc-core from source
+    - name: Build and export cowmmc-core from source (container)
       if: steps.download.outputs.found != 'true'
       shell: bash
       env:
@@ -141,22 +121,9 @@ runs:
       run: |
         set -euo pipefail
         SRC_DIR="${GITHUB_WORKSPACE}/.hos_cow_src"
-        bash "${SRC_DIR}/tools/setup_switch_toolchain.sh"
-        bash "${SRC_DIR}/tools/build_emummc_linux.sh"
-        DEVKITPRO="${SRC_DIR}/.toolchain/devkitpro" \
-          DEVKITARM="${SRC_DIR}/.toolchain/devkitpro/devkitARM" \
-          PATH="${SRC_DIR}/.toolchain/devkitpro/devkitARM/bin:${PATH}" \
-          bash "${SRC_DIR}/tools/build_hekate_linux.sh"
-
-        DEVKITPRO="${SRC_DIR}/.toolchain/devkitpro" \
-          PATH="${SRC_DIR}/.toolchain/devkitpro/devkitA64/bin:${SRC_DIR}/.toolchain/devkitpro/tools/bin:${PATH}" \
-          make -C "${SRC_DIR}/repos/Atmosphere/stratosphere/ams_mitm" -j"$(nproc)"
-        cp "${SRC_DIR}/repos/Atmosphere/stratosphere/ams_mitm/out/nintendo_nx_arm64_armv8a/release/ams_mitm.kip" \
-          "${SRC_DIR}/dist/ams_mitm.kip"
-
-        bash "${SRC_DIR}/tools/build_switch_hos_tools.sh"
-        python3 -B "${SRC_DIR}/tools/verify_emummc_binaries.py"
-        bash "${SRC_DIR}/tools/export_cowmmc_core.sh"
+        cd "${SRC_DIR}"
+        CONTAINER_ENGINE=docker bash tools/container_run.sh --build-image
+        CONTAINER_ENGINE=docker bash tools/build_all.sh
         cp "${SRC_DIR}/dist/cowmmc-core.tar.gz" "${OUT_PATH}"
 
     - name: Read cowmmc-core manifest metadata
