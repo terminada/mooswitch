@@ -66,6 +66,13 @@ jobs:
           assert "themebg=2d2d2d" in nyx and "themecolor=167" in nyx
           sphaira = Path("sd_overlay/config/sphaira/config.ini").read_text(encoding="utf-8")
           assert not any(l.strip().startswith("theme=") for l in sphaira.splitlines())
+          ov_lines = [
+              l.strip()
+              for l in Path("sd_overlay/atmosphere/config/override_config.ini").read_text(encoding="utf-8").splitlines()
+              if l.strip() and not l.strip().startswith(";")
+          ]
+          assert "override_key_0=R" in ov_lines and "override_any_app_key=R" in ov_lines
+          assert "override_key_0=!R" not in ov_lines
 
           gh_upd = json.loads(Path("sd_overlay/config/sphaira/github/mooswitch.json").read_text(encoding="utf-8"))
           assert gh_upd.get("name") == "MooSwitch"

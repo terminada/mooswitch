@@ -248,6 +248,14 @@ def verify_configs_and_packages(sd_root: Path) -> None:
     ):
         assert req in sys_txt, f"system_settings.ini missing {req!r}"
 
+    ov_ini = sd_root / "atmosphere/config/override_config.ini"
+    assert ov_ini.is_file(), "Missing atmosphere/config/override_config.ini"
+    ov_txt = ov_ini.read_text(encoding="utf-8")
+    ov_lines = [l.strip() for l in ov_txt.splitlines() if l.strip() and not l.strip().startswith(";")]
+    assert "override_key_0=R" in ov_lines, "override_config.ini must set override_key_0=R"
+    assert "override_key_0=!R" not in ov_lines, "override_config.ini must not invert Album override with !R"
+    assert "override_any_app_key=R" in ov_lines, "override_config.ini must set override_any_app_key=R"
+
     pkg_ini = sd_root / "switch/.packages/mooswitch/package.ini"
     assert pkg_ini.is_file(), "Missing Ultrahand package switch/.packages/mooswitch/package.ini"
     pkg_txt = pkg_ini.read_text(encoding="utf-8")

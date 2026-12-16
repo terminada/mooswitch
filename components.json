@@ -296,7 +296,7 @@
       "name": "Sphaira (Homebrew Menu Replacement)",
       "kind": "github_release",
       "repo": "NaGaa95/sphaira",
-      "tag": "1.1.2",
+      "tag": "1.1.4",
       "asset_glob": "sphaira.zip",
       "protected": false,
       "extract_mode": "replace_hbmenu",

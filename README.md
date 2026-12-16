@@ -15,7 +15,7 @@ Instead of cloning your entire 32 GB / 64 GB eMMC, **cowMMC** starts with a ~512
 ## Install & Upgrade
 
 - **Fresh install:** Download `mooswitch-<version>.zip` (Full Pack) from [**Releases**](https://github.com/terminada/mooswitch/releases) and extract it directly to the root of your FAT32 microSD card (merge/overwrite existing folders; `/emuMMC` and `/Nintendo` are untouched).
-- **On-Switch upgrade (Sphaira):** Open **Sphaira (`Album`) -> `Menus` -> `GitHub` -> `MooSwitch`**, pick the latest release and `mooswitch-<version>-update.zip` *(stages cleanly into `/config/mooswitch/staging` while preserving your configs, sysmodule toggles, and `cowMMC` setup)*, then **reboot immediately** so Hekate auto-applies the update before Horizon OS boots. *(If you customized Horizon OC on `hoc.kip`, re-apply your OC profile afterwards. Tracks stable releases only via `"tag": "latest"` in `/config/sphaira/github/mooswitch.json`; remove that line or add the repo manually in Sphaira if you want nightly pre-releases.)*
+- **On-Switch upgrade (Sphaira):** Open Sphaira using your current Album shortcut or hold **R** while launching a game, then go to **`Menus` → `GitHub` → `MooSwitch`**. Pick the latest release and `mooswitch-<version>-update.zip` *(stages cleanly into `/config/mooswitch/staging` while preserving your configs, sysmodule toggles, and `cowMMC` setup)*, then **reboot immediately** so Hekate auto-applies the update before Horizon OS boots. *(If you customized Horizon OC on `hoc.kip`, re-apply your OC profile afterwards. Tracks stable releases only via `"tag": "latest"` in `/config/sphaira/github/mooswitch.json`; remove that line or add the repo manually in Sphaira if you want nightly pre-releases.)*
 - **Manual / PC upgrade:** Either extract `mooswitch-<version>-update.zip` over the SD root, or run the manifest-aware CLI updater against the Full Pack *(preserves user configs, quarantines stale Home Menu themes, and deletes obsolete files)*:
   ```bash
   python3 -B builder/install_pack.py --target /path/to/sd_card --zip dist/mooswitch-<version>.zip
@@ -35,9 +35,9 @@ Instead of cloning your entire 32 GB / 64 GB eMMC, **cowMMC** starts with a ~512
 | **`Semi-Stock (OFW)`** | Clean `sysMMC` boot via `package3` without CFW sysmodules or fuse burn |
 | **`Full Stock (OFW)`** | Pure hardware Nintendo bootloader |
 | **`VOL-`** *(at boot)* | Enter Hekate / Nyx (`cowMMC (Exp)`, payloads, tools) |
-| **`Album`** | Launch **Sphaira** (built-in game installer, MTP/FTP server, App Store, Themezer browser, file manager) |
+| **`Album`** | Open the stock Switch Album viewer |
+| **`Hold R` + Album** | Launch **Sphaira** in applet mode (built-in game installer, MTP/FTP server, App Store, Themezer browser, file manager) |
 | **`Hold R` + Title** | Launch **Sphaira** in full-RAM mode *(recommended for heavy homebrew)* |
-| **`Hold R` + Album** | Open the stock Switch Album viewer |
 | **`L + D-Pad Down + Right Stick`** | Open **Ultrahand** overlay menu (sysmodule toggles, Horizon OC, FPSLocker, cowMMC status, recovery actions) |
 
 ---
@@ -49,7 +49,7 @@ Instead of cloning your entire 32 GB / 64 GB eMMC, **cowMMC** starts with a ~512
 | :--- | :--- |
 | **Core & Boot** | Atmosphère `1.12.2`, Hekate `6.5.5` + Nyx `1.9.5`, `cowmmc-core` (`libsys_cow.bso`, `emummc.kipm`, `ams_mitm.kip`, `sys-cowguard`, `cowmmc.ovl`, `cow_manager.nro`), `sys-patch` `v1.6.3.0`, modchip root chain (`boot.dat`, `boot.ini`, `payload.bin`), 90DNS `emummc.txt`, telemetry/sleep-drain tuning, WebApplet CA & remap dialog patches |
 | **Performance & OC** | Horizon OC `2.6.1` (`hoc.kip`, patched `exosphere.bin`, `hoc-clk`, `Benchmark-Toolbox.nro`), SaltyNX `2.1.4`, FPSLocker `3.5.1`, ReverseNX-RT `2.2.1`, Status Monitor `v1.4.1+r5` |
-| **Homebrew & Overlays** | Sphaira `1.1.2` (replaces `hbmenu.nro`), Ultrahand `v2.6.4`, `ovlSysmodules` `v1.5.3`, QuickNTP `1.6.0+r6`, EdiZon Overlay `v1.0.15`, Alchemist `v1.0.6`, MooSwitch Tools package, JKSV, Linkalho (`impeeza/linkalho` `v2.0.2`), Switch 90DNS Tester `v1.1.0`, NXThemesInstaller `nxt-3.0.2`, JC-color-swapper (`terminada/JC-color-swapper` `v2.0.0`), `cow_manager.nro` |
+| **Homebrew & Overlays** | Sphaira `1.1.4` (replaces `hbmenu.nro`), Ultrahand `v2.6.4`, `ovlSysmodules` `v1.5.3`, QuickNTP `1.6.0+r6`, EdiZon Overlay `v1.0.15`, Alchemist `v1.0.6`, MooSwitch Tools package, JKSV, Linkalho (`impeeza/linkalho` `v2.0.2`), Switch 90DNS Tester `v1.1.0`, NXThemesInstaller `nxt-3.0.2`, JC-color-swapper (`terminada/JC-color-swapper` `v2.0.0`), `cow_manager.nro` |
 | **Sysmodules** | **Enabled at boot:** `sys-cowguard`, `nx-ovlloader`, `sys-patch`, `hoc-clk`, `SaltyNX`, `MissionControl`, `sys-con`<br>**Installed disabled (toggle in `ovlSysmodules`):** `emuiibo`, `ldn_mitm` |
 | **Payloads & Scripts** | `Lockpick_RCM.bin`, `TegraExplorer.bin`, `CommonProblemResolver.bin`, `picofly_toolbox_0.2.bin`, `hwfly_toolbox.bin`, `Instinct-NX_toolbox.bin`, `scripts/mooswitch_recovery.te` |
 
