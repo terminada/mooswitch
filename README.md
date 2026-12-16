@@ -35,10 +35,12 @@ Instead of cloning your entire 32 GB / 64 GB eMMC, **cowMMC** starts with a ~512
 | **`Semi-Stock (OFW)`** | Clean `sysMMC` boot via `package3` without CFW sysmodules or fuse burn |
 | **`Full Stock (OFW)`** | Pure hardware Nintendo bootloader |
 | **`VOL-`** *(at boot)* | Enter Hekate / Nyx (`cowMMC (Exp)`, payloads, tools) |
-| **`Album`** | Open the stock Switch Album viewer |
-| **`Hold R` + Album** | Launch **Sphaira** in applet mode (built-in game installer, MTP/FTP server, App Store, Themezer browser, file manager) |
+| **`Album`** | Open the stock Switch Album viewer (fresh-install default) |
+| **`Hold R` + Album** | Launch **Sphaira** in applet mode (fresh-install default) |
 | **`Hold R` + Title** | Launch **Sphaira** in full-RAM mode *(recommended for heavy homebrew)* |
 | **`L + D-Pad Down + Right Stick`** | Open **Ultrahand** overlay menu (sysmodule toggles, Horizon OC, FPSLocker, cowMMC status, recovery actions) |
+
+Config-preserving upgrades keep your existing Album shortcut.
 
 ---
 

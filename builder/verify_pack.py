@@ -350,6 +350,11 @@ def verify_install_pack_self_test(sd_root: Path, zip_path: Path | None) -> None:
         guard_p.parent.mkdir(parents=True, exist_ok=True)
         guard_p.write_text(custom_guard, encoding="utf-8")
 
+        legacy_override = b"[hbl_config]\nprogram_id_0=010000000000100D\noverride_key_0=!R\n"
+        override_p = sim_sd / "atmosphere/config/override_config.ini"
+        override_p.parent.mkdir(parents=True, exist_ok=True)
+        override_p.write_bytes(legacy_override)
+
         theme_file = sim_sd / "atmosphere/contents/0100000000001000/romfs/lyt/common.szs"
         theme_file.parent.mkdir(parents=True, exist_ok=True)
         theme_file.write_bytes(b"STALE_THEME_SZS")
@@ -380,6 +385,8 @@ def verify_install_pack_self_test(sd_root: Path, zip_path: Path | None) -> None:
         assert nint_file.read_bytes() == b"USER_NINTENDO_DATA", "Installer modified Nintendo user data!"
         assert guard_p.read_text(encoding="utf-8") == custom_guard, "User guard.ini was not preserved!"
         assert "config/cowmmc/guard.ini" in res["preserved"]
+        assert override_p.read_bytes() == legacy_override, "Existing Album shortcut was not preserved"
+        assert "atmosphere/config/override_config.ini" in res["preserved"]
         assert not (sim_sd / "atmosphere/contents/0100000000001000").exists(), "Stale Home Menu theme not quarantined"
         q_theme = sim_sd / "config/cowmmc/quarantined_themes/0100000000001000/romfs/lyt/common.szs"
         assert q_theme.is_file() and q_theme.read_bytes() == b"STALE_THEME_SZS", "Quarantined theme copy missing"
@@ -479,6 +486,9 @@ def verify_update_zip(sd_root: Path, update_zip_path: Path) -> tuple[int, int]:
             f"Update ZIP must write pack-manifest.json last, got {names[-1] if names else None!r}"
         )
         zip_members = set(names)
+        assert "atmosphere/config/override_config.ini" not in zip_members, (
+            "Update ZIP must preserve the existing Album shortcut"
+        )
         expected_members = expected_included | {"pack-manifest.json"}
         assert zip_members == expected_members, (
             f"Update ZIP mismatch: extra={sorted(zip_members - expected_members)}, "
